@@ -7,16 +7,23 @@ interface Props extends React.PropsWithChildren {
   type?: 'button' | 'submit' | 'reset';
   fullWidth?: boolean;
   color?:
-    'default' |
-    'primary' |
-    'secondary' |
-    'success' |
-    'warning' |
-    'danger' |
-  undefined;
+    | 'default'
+    | 'primary'
+    | 'secondary'
+    | 'success'
+    | 'warning'
+    | 'danger'
+    | undefined;
 }
 
-const Button = ({ children, icon, className, color = 'primary', type, fullWidth }: Props) => {
+const Button = ({
+  children,
+  icon,
+  className,
+  color = 'primary',
+  type,
+  fullWidth,
+}: Props) => {
   return (
     <NextButton
       startContent={icon}

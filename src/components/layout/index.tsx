@@ -1,16 +1,22 @@
 import React from 'react';
 import Header from '@/components/header';
-import Container from '@/components/layout/container';
+import Container from '../container';
+import Navbar from '@/components/navbar';
+import { Outlet } from 'react-router-dom';
 
 const Layout = () => {
   return (
     <>
-     <Header/>
-    <Container>
-      <div className="flex-2 p-4">
-        ....
-      </div>
-    </Container>
+      <Header />
+      <Container>
+        <div className="flex-2 p-4">
+          <Navbar />
+        </div>
+        <div className="flex-1 p-4">
+          <Outlet />
+        </div>
+        <div>Профиль</div>
+      </Container>
     </>
   );
 };

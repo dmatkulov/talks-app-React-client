@@ -1,36 +1,67 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
-import { BrowserRouter, createBrowserRouter } from 'react-router-dom';
+import {
+  BrowserRouter,
+  createBrowserRouter,
+  RouterProvider,
+} from 'react-router-dom';
 import { store } from '@/app/store.ts';
-
-import App from './App.tsx';
-import '@/styles/globals.css';
-import '@/styles/index.css'
-import { ThemeProvider } from '@/components/theme-provider';
 import { HeroUIProvider } from '@heroui/system';
 import { Provider } from 'react-redux';
+
+import { ThemeProvider } from '@/components/theme-provider';
+import Auth from '@/pages/auth';
+import Layout from '@/components/layout';
+import Posts from '@/pages/posts';
+import CurrentPost from '@/pages/current-post';
+import UserProfile from '@/pages/user-profile';
+import Followers from '@/pages/followers';
+import Following from '@/pages/following';
+
+import '@/styles/globals.css';
+import '@/styles/index.css';
 
 const router = createBrowserRouter([
   {
     path: '/auth',
-    element: <h1>Auth</h1>,
+    element: <Auth />,
   },
   {
     path: '/',
-    element: <h1>Layout</h1>,
+    element: <Layout />,
+    children: [
+      {
+        path: '',
+        element: <Posts />,
+      },
+      {
+        path: 'posts/:id',
+        element: <CurrentPost />,
+      },
+      {
+        path: 'users/:id',
+        element: <UserProfile />,
+      },
+      {
+        path: 'followers',
+        element: <Followers />,
+      },
+      {
+        path: 'following',
+        element: <Following />,
+      },
+    ],
   },
 ]);
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <BrowserRouter>
-      <Provider store={store}>
-          <HeroUIProvider>
-          <ThemeProvider>
-            <App />
-          </ThemeProvider>
-          </HeroUIProvider>
-      </Provider>
-    </BrowserRouter>
+    <Provider store={store}>
+      <HeroUIProvider>
+        <ThemeProvider>
+          <RouterProvider router={router} />
+        </ThemeProvider>
+      </HeroUIProvider>
+    </Provider>
   </React.StrictMode>,
 );
