@@ -19,7 +19,7 @@ const Header = () => {
           {theme === 'light' ? <FaRegMoon /> : <LuSunMedium />}
         </NavbarItem>
 
-        <NavbarItem>...</NavbarItem>
+        <NavbarItem></NavbarItem>
       </NavbarContent>
     </Navbar>
   );
