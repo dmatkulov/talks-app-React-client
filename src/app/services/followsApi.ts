@@ -1,5 +1,4 @@
 import { api } from './api.ts';
-import { Like } from '../types';
 
 export const followsApi = api.injectEndpoints({
   endpoints: (builder) => ({

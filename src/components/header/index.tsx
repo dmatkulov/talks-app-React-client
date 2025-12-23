@@ -1,11 +1,13 @@
 import React, { useContext } from 'react';
-import { ThemeContext } from '@/components/theme-provider';
 import { Navbar, NavbarBrand, NavbarContent, NavbarItem } from '@heroui/react';
 import { FaRegMoon } from 'react-icons/fa';
 import { LuSunMedium } from 'react-icons/lu';
 
+import { ThemeContext } from '@/components/theme-provider';
+
 const Header = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+
   return (
     <Navbar>
       <NavbarBrand>
@@ -19,7 +21,7 @@ const Header = () => {
           {theme === 'light' ? <FaRegMoon /> : <LuSunMedium />}
         </NavbarItem>
 
-        <NavbarItem></NavbarItem>
+        <NavbarItem />
       </NavbarContent>
     </Navbar>
   );

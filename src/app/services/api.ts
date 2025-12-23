@@ -1,5 +1,5 @@
 import { createApi, fetchBaseQuery, retry } from '@reduxjs/toolkit/query/react';
-import { RootState } from '../store.ts';
+
 import { BASE_URL } from '../../../constants.ts';
 
 const baseQuery = fetchBaseQuery({

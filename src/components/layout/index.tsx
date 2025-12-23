@@ -1,8 +1,10 @@
 import React from 'react';
-import Header from '@/components/header';
-import Container from '../container';
-import Navbar from '@/components/navbar';
 import { Outlet } from 'react-router-dom';
+
+import Container from '../container';
+
+import Header from '@/components/header';
+import Navbar from '@/components/navbar';
 
 const Layout = () => {
   return (

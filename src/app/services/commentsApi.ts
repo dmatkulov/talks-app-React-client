@@ -1,5 +1,6 @@
-import { api } from './api.ts'
-import { Comment, Post } from '../types'
+import { Comment } from '../types';
+
+import { api } from './api.ts';
 
 export const commentApi = api.injectEndpoints({
   endpoints: (builder) => ({
@@ -7,22 +8,21 @@ export const commentApi = api.injectEndpoints({
       query: (newComments) => ({
         url: '/comments',
         method: 'POST',
-        body: newComments
-      })
+        body: newComments,
+      }),
     }),
     deleteComment: builder.mutation<void, string>({
       query: (commentsId) => ({
         url: '/comments' + commentsId,
-        method: 'DELETE'
-      })
+        method: 'DELETE',
+      }),
     }),
-  })
-})
+  }),
+});
 
-export const {useCreateCommentMutation, useDeleteCommentMutation} = commentApi
+export const { useCreateCommentMutation, useDeleteCommentMutation } =
+  commentApi;
 
 export const {
-  endpoints: {
-    createComment, deleteComment
-  }
-} = commentApi
+  endpoints: { createComment, deleteComment },
+} = commentApi;

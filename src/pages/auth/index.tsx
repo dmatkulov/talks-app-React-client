@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Card, CardBody, Tab, Tabs } from '@heroui/react';
+import Login from '@/features/login.tsx';
 
 const Auth = () => {
   const [selected, setSelected] = useState('login');
+
   return (
     <div className="flex items-center justify-center h-screen">
       <div className="flex flex-col">
@@ -10,12 +12,12 @@ const Auth = () => {
           <CardBody className="overflow-hidden">
             <Tabs
               fullWidth
-              size="md"
               selectedKey={selected}
+              size="md"
               onSelectionChange={(key) => setSelected(key as string)}
             >
               <Tab key="login" title="Вход">
-                Вход
+                <Login setSelected={setSelected} />
               </Tab>
               <Tab key="sign-up" title="Регистрация">
                 Регистрация

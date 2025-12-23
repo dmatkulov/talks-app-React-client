@@ -1,4 +1,5 @@
 import { Post } from '../types';
+
 import { api } from './api.ts';
 
 export const postApi = api.injectEndpoints({

@@ -1,5 +1,7 @@
 import type { Action, ThunkAction } from '@reduxjs/toolkit';
+
 import { configureStore } from '@reduxjs/toolkit';
+
 import { api } from './services/api.ts';
 
 export const store = configureStore({

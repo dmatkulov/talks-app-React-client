@@ -26,13 +26,13 @@ const Button = ({
 }: Props) => {
   return (
     <NextButton
-      startContent={icon}
-      size="lg"
-      color={color}
-      variant="light"
       className={className}
-      type={type}
+      color={color}
       fullWidth={fullWidth}
+      size="lg"
+      startContent={icon}
+      type={type}
+      variant="light"
     >
       {children}
     </NextButton>
