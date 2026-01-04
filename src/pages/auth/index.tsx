@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardBody, Tab, Tabs } from '@heroui/react';
 import Login from '@/features/login.tsx';
+import Register from '@/features/register.tsx';
 
 const Auth = () => {
   const [selected, setSelected] = useState('login');
@@ -20,7 +21,7 @@ const Auth = () => {
                 <Login setSelected={setSelected} />
               </Tab>
               <Tab key="sign-up" title="Регистрация">
-                Регистрация
+                <Register setSelected={setSelected} />
               </Tab>
             </Tabs>
           </CardBody>

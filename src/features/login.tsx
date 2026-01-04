@@ -1,8 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import Input from '@/components/input';
 import { Link } from '@heroui/react';
 import Button from '@/components/button';
+import {
+  useLazyCurrentQuery,
+  useLoginMutation,
+} from '@/app/services/userApi.ts';
+import { useNavigate } from 'react-router-dom';
+import { hasErrorField } from '@/utils/has-error-field.ts';
+import ErrorMessage from '@/components/error-message';
+import Register from '@/features/register.tsx';
 
 interface Props {
   setSelected: (value: string) => void;
@@ -27,12 +35,27 @@ const Login = ({ setSelected }: Props) => {
     },
   });
 
+  const [login, { isLoading }] = useLoginMutation();
+  const navigate = useNavigate();
+  const [error, setError] = useState('');
+  const [triggerCurrentQuery] = useLazyCurrentQuery();
+
+  const onSubmit = async (data: Login) => {
+    try {
+      await login(data).unwrap();
+    } catch (e) {
+      if (hasErrorField(e)) {
+        setError(e.data.error);
+      }
+    }
+  };
+
   return (
-    <form className="flex flex-col gap-4">
+    <form className="flex flex-col gap-4" onSubmit={handleSubmit(onSubmit)}>
       <Input
         control={control}
         name="email"
-        label="Label"
+        label="Email"
         type="email"
         required="Обязательное поле"
       />
@@ -40,10 +63,11 @@ const Login = ({ setSelected }: Props) => {
         control={control}
         name="password"
         label="Пароль"
-        type="зфыыцщкв"
+        type="password"
         required="Обязательное поле"
       />
       <p className="text-center text-small">
+        {<ErrorMessage error={error} />}
         Нет аккаунта?
         <br />
         <Link
@@ -55,7 +79,7 @@ const Login = ({ setSelected }: Props) => {
         </Link>
       </p>
       <div className="flex gap-2 justify-end">
-        <Button fullWidth color="primary" type="submit">
+        <Button fullWidth color="primary" type="submit" isLoading={isLoading}>
           Войти
         </Button>
       </div>
