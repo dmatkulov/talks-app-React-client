@@ -1,6 +1,5 @@
 import { User } from '../types';
-
-import { api } from './api.ts';
+import { api } from '@/app/services/api.ts';
 
 export const userApi = api.injectEndpoints({
   endpoints: (builder) => ({

@@ -3,7 +3,6 @@ import Input from '@/components/input';
 import { Link } from '@heroui/react';
 import Button from '@/components/button';
 import { useForm } from 'react-hook-form';
-import Login from '@/features/login.tsx';
 import { useRegisterMutation } from '@/app/services/userApi.ts';
 import { hasErrorField } from '@/utils/has-error-field.ts';
 import ErrorMessage from '@/components/error-message';
@@ -26,7 +25,7 @@ const Register = ({ setSelected }: Props) => {
       password: '',
       name: '',
     },
-  });
+  } as any);
 
   const [register, { isLoading }] = useRegisterMutation();
   const [error, setError] = useState('');
@@ -35,7 +34,6 @@ const Register = ({ setSelected }: Props) => {
     try {
       await register(data).unwrap();
       setSelected('login');
-      console.log(data);
     } catch (e) {
       if (hasErrorField(e)) {
         setError(e.data.error);

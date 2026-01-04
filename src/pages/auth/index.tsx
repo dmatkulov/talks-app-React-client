@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Card, CardBody, Tab, Tabs } from '@heroui/react';
-import Login from '@/features/login.tsx';
-import Register from '@/features/register.tsx';
+import Login from '@/features/user/login.tsx';
+import Register from '@/features/user/register.tsx';
 
 const Auth = () => {
   const [selected, setSelected] = useState('login');

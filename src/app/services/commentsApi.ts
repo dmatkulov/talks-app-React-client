@@ -1,6 +1,6 @@
 import { Comment } from '../types';
 
-import { api } from './api.ts';
+import { api } from './api';
 
 export const commentApi = api.injectEndpoints({
   endpoints: (builder) => ({

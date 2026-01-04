@@ -10,7 +10,7 @@ import {
 import { useNavigate } from 'react-router-dom';
 import { hasErrorField } from '@/utils/has-error-field.ts';
 import ErrorMessage from '@/components/error-message';
-import Register from '@/features/register.tsx';
+import Register from '@/features/user/register.tsx';
 
 interface Props {
   setSelected: (value: string) => void;
@@ -33,7 +33,7 @@ const Login = ({ setSelected }: Props) => {
       email: '',
       password: '',
     },
-  });
+  } as any);
 
   const [login, { isLoading }] = useLoginMutation();
   const navigate = useNavigate();
@@ -43,6 +43,8 @@ const Login = ({ setSelected }: Props) => {
   const onSubmit = async (data: Login) => {
     try {
       await login(data).unwrap();
+      await triggerCurrentQuery().unwrap();
+      navigate('/');
     } catch (e) {
       if (hasErrorField(e)) {
         setError(e.data.error);
