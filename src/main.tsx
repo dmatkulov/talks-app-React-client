@@ -16,6 +16,7 @@ import Following from '@/pages/following';
 
 import '@/styles/globals.css';
 import '@/styles/index.css';
+import AuthGuard from '@/features/user/authGuard.tsx';
 
 const router = createBrowserRouter([
   {
@@ -55,7 +56,9 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
     <Provider store={store}>
       <HeroUIProvider>
         <ThemeProvider>
-          <RouterProvider router={router} />
+          <AuthGuard>
+            <RouterProvider router={router} />
+          </AuthGuard>
         </ThemeProvider>
       </HeroUIProvider>
     </Provider>

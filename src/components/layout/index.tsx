@@ -1,12 +1,27 @@
-import React from 'react';
-import { Outlet } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
 
 import Container from '../container';
 
 import Header from '@/components/header';
 import Navbar from '@/components/navbar';
+import { useSelector } from 'react-redux';
+import {
+  selectIsAuthenticated,
+  selectUser,
+} from '@/features/user/userSlice.ts';
 
 const Layout = () => {
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const user = useSelector(selectUser);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (!isAuthenticated) {
+      navigate('/auth');
+    }
+  }, []);
+
   return (
     <>
       <Header />
