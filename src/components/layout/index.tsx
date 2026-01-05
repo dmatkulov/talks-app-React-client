@@ -10,6 +10,7 @@ import {
   selectIsAuthenticated,
   selectUser,
 } from '@/features/user/userSlice.ts';
+import Profile from '@/components/profile';
 
 const Layout = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
@@ -31,6 +32,9 @@ const Layout = () => {
         </div>
         <div className="flex-2 p-4">
           <Outlet />
+        </div>
+        <div className="flex-2 p-4">
+          <div className="flex-col flex gap-5">{!user && <Profile />}</div>
         </div>
       </Container>
     </>

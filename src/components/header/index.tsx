@@ -4,9 +4,23 @@ import { FaRegMoon } from 'react-icons/fa';
 import { LuSunMedium } from 'react-icons/lu';
 
 import { ThemeContext } from '@/components/theme-provider';
+import { useDispatch, useSelector } from 'react-redux';
+import { logout, selectIsAuthenticated } from '@/features/user/userSlice.ts';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '@heroui/button';
+import { CiLogout } from 'react-icons/ci';
 
 const Header = () => {
   const { theme, toggleTheme } = useContext(ThemeContext);
+  const isAuthenticated = useSelector(selectIsAuthenticated);
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleLogout = () => {
+    dispatch(logout());
+    localStorage.removeItem('token');
+    navigate('/auth');
+  };
 
   return (
     <Navbar>
@@ -20,7 +34,17 @@ const Header = () => {
         >
           {theme === 'light' ? <FaRegMoon /> : <LuSunMedium />}
         </NavbarItem>
-
+        {isAuthenticated && (
+          <Button
+            color="default"
+            variant="flat"
+            className="gap-2"
+            onPress={handleLogout}
+          >
+            <CiLogout />
+            <span>Выйти</span>
+          </Button>
+        )}
         <NavbarItem />
       </NavbarContent>
     </Navbar>
