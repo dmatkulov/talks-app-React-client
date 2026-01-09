@@ -9,6 +9,10 @@ import ErrorMessage from '@/components/error-message';
 import { Button } from '@heroui/button';
 import { IoMdCreate } from 'react-icons/io';
 
+interface CreatePostForm {
+  post: string;
+}
+
 const CreatePost = () => {
   const [createPost] = useCreatePostMutation();
   const [triggerAllPosts] = useLazyGetAllPostsQuery();
@@ -18,6 +22,7 @@ const CreatePost = () => {
     control,
     formState: { errors },
     setValue,
+    reset,
   } = useForm();
 
   const error = errors?.post?.message as string;
@@ -52,14 +57,17 @@ const CreatePost = () => {
       />
 
       {errors && <ErrorMessage error={error} />}
-      <Button
-        color="success"
-        className="flex-end"
-        endContent={<IoMdCreate />}
-        type="submit"
-      >
-        Добавить пост
-      </Button>
+      <div className="flex justify-between">
+        <Button
+          color="success"
+          className="flex-end"
+          endContent={<IoMdCreate />}
+          type="submit"
+        >
+          Добавить пост
+        </Button>
+        <Button onPress={() => reset()}>Очистить</Button>
+      </div>
     </form>
   );
 };

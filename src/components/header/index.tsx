@@ -23,7 +23,7 @@ const Header = () => {
   };
 
   return (
-    <Navbar>
+    <Navbar maxWidth="xl">
       <NavbarBrand>
         <p className="font-bold text-inherit">TalksApp</p>
       </NavbarBrand>
@@ -35,17 +35,18 @@ const Header = () => {
           {theme === 'light' ? <FaRegMoon /> : <LuSunMedium />}
         </NavbarItem>
         {isAuthenticated && (
-          <Button
-            color="default"
-            variant="flat"
-            className="gap-2"
-            onPress={handleLogout}
-          >
-            <CiLogout />
-            <span>Выйти</span>
-          </Button>
+          <NavbarItem>
+            <Button
+              color="default"
+              variant="flat"
+              className="gap-2 ml-2"
+              onPress={handleLogout}
+            >
+              <CiLogout />
+              <span>Выйти</span>
+            </Button>
+          </NavbarItem>
         )}
-        <NavbarItem />
       </NavbarContent>
     </Navbar>
   );
