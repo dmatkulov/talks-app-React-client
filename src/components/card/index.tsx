@@ -157,7 +157,7 @@ const Card = ({
                   Icon={likedByUser ? FcDislike : MdOutlineFavoriteBorder}
                 />
               </div>
-              <Link to={`/posts${id}`}>
+              <Link to={`/posts/${id}`}>
                 <MetaInfo count={commentsCount} Icon={FaRegComment} />
               </Link>
             </div>
