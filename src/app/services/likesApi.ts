@@ -1,27 +1,26 @@
 import { Like } from '../types';
-
 import { api } from './api';
 
-export const likeApi = api.injectEndpoints({
+export const likesApi = api.injectEndpoints({
   endpoints: (builder) => ({
     likePost: builder.mutation<Like, { postId: string }>({
       query: (body) => ({
         url: '/likes',
-        methid: 'POST',
-        body: body,
+        method: 'POST',
+        body,
       }),
     }),
     unlikePost: builder.mutation<void, string>({
       query: (postId) => ({
-        url: '/likes' + postId,
+        url: `/likes/${postId}`,
         method: 'DELETE',
       }),
     }),
   }),
 });
 
-export const { useLikePostMutation, useUnlikePostMutation } = likeApi;
+export const { useLikePostMutation, useUnlikePostMutation } = likesApi;
 
 export const {
   endpoints: { likePost, unlikePost },
-} = likeApi;
+} = likesApi;

@@ -27,6 +27,7 @@ import MetaInfo from '@/components/meta-info';
 import { FaRegComment, FaRegMoon } from 'react-icons/fa';
 import { FcDislike } from 'react-icons/fc';
 import { MdOutlineFavoriteBorder } from 'react-icons/md';
+import { hasErrorField } from '@/utils/has-error-field.ts';
 
 interface Props {
   avatarUrl: string;
@@ -66,6 +67,63 @@ const Card = ({
 
   const currentUser = useSelector(selectCurrent);
 
+  const handleClick = async () => {
+    try {
+      likedByUser
+        ? await unlikePost(id).unwrap()
+        : await likePost({ postId: id }).unwrap();
+
+      await refetchPosts();
+    } catch (err) {
+      if (hasErrorField(err)) {
+        setError(err.data.error);
+      } else {
+        setError(err as string);
+      }
+    }
+  };
+  const refetchPosts = async () => {
+    switch (cardFor) {
+      case 'post':
+        await triggerGetAllPosts().unwrap();
+        break;
+      case 'current-post':
+        await triggerGetAllPosts().unwrap();
+        break;
+      case 'comment':
+        await triggerGetPostById().unwrap();
+        break;
+      default:
+        throw new Error('Неверный аргумент CardFor');
+    }
+  };
+  const handleDelete = async () => {
+    try {
+      switch (cardFor) {
+        case 'post':
+          await deletePost(id).unwrap();
+          await refetchPosts();
+          break;
+        case 'current-post':
+          await deletePost(id).unwrap();
+          navigate('/');
+          break;
+        case 'comment':
+          await deleteComment(id).unwrap();
+          await refetchPosts();
+          break;
+        default:
+          throw new Error('Неверный аргумент CardFor');
+      }
+    } catch (error) {
+      if (hasErrorField(error)) {
+        setError(error.data.error);
+      } else {
+        setError(error as string);
+      }
+    }
+  };
+
   return (
     <HeroUiCard className="mb-5">
       <CardHeader className="justify-between items-center bg-transparent">
@@ -76,16 +134,16 @@ const Card = ({
             avatarUrl={avatarUrl}
             description={createdAt && formatToClientDate(createdAt)}
           />
-          {authorId === currentUser?.id && (
-            <div className="cursor-pointer">
-              {deleteCommentStatus.isLoading || deletePostStatus.isLoading ? (
-                <Spinner />
-              ) : (
-                <RiDeleteBinLine />
-              )}
-            </div>
-          )}
         </Link>
+        {authorId === currentUser?.id && (
+          <div className="cursor-pointer" onClick={handleDelete}>
+            {deleteCommentStatus.isLoading || deletePostStatus.isLoading ? (
+              <Spinner />
+            ) : (
+              <RiDeleteBinLine />
+            )}
+          </div>
+        )}
       </CardHeader>
       <CardBody className="px-3 py-2 mb-5">
         <Typography>{content}</Typography>
@@ -93,7 +151,7 @@ const Card = ({
         {cardFor !== 'comment' && (
           <CardFooter className="gap-3">
             <div className="flex gap-5 items-center">
-              <div>
+              <div onClick={handleClick}>
                 <MetaInfo
                   count={likesCount}
                   Icon={likedByUser ? FcDislike : MdOutlineFavoriteBorder}
