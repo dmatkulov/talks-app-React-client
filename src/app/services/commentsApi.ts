@@ -1,19 +1,18 @@
 import { Comment } from '../types';
-
 import { api } from './api';
 
-export const commentApi = api.injectEndpoints({
+export const commentsApi = api.injectEndpoints({
   endpoints: (builder) => ({
     createComment: builder.mutation<Comment, Partial<Comment>>({
-      query: (newComments) => ({
-        url: '/comments',
+      query: (newComment) => ({
+        url: `/comments`,
         method: 'POST',
-        body: newComments,
+        body: newComment,
       }),
     }),
     deleteComment: builder.mutation<void, string>({
-      query: (commentsId) => ({
-        url: '/comments' + commentsId,
+      query: (commentId) => ({
+        url: `/comments/${commentId}`,
         method: 'DELETE',
       }),
     }),
@@ -21,8 +20,8 @@ export const commentApi = api.injectEndpoints({
 });
 
 export const { useCreateCommentMutation, useDeleteCommentMutation } =
-  commentApi;
+  commentsApi;
 
 export const {
   endpoints: { createComment, deleteComment },
-} = commentApi;
+} = commentsApi;

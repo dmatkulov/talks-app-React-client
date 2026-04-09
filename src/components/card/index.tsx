@@ -67,21 +67,6 @@ const Card = ({
 
   const currentUser = useSelector(selectCurrent);
 
-  const handleClick = async () => {
-    try {
-      likedByUser
-        ? await unlikePost(id).unwrap()
-        : await likePost({ postId: id }).unwrap();
-
-      await refetchPosts();
-    } catch (err) {
-      if (hasErrorField(err)) {
-        setError(err.data.error);
-      } else {
-        setError(err as string);
-      }
-    }
-  };
   const refetchPosts = async () => {
     switch (cardFor) {
       case 'post':
@@ -91,12 +76,29 @@ const Card = ({
         await triggerGetAllPosts().unwrap();
         break;
       case 'comment':
-        await triggerGetPostById().unwrap();
+        await triggerGetPostById(id).unwrap();
         break;
       default:
-        throw new Error('Неверный аргумент CardFor');
+        throw new Error('Неверный аргумент cardFor');
     }
   };
+
+  const handleClick = async () => {
+    try {
+      likedByUser
+        ? await unlikePost(id).unwrap()
+        : await likePost({ postId: id }).unwrap();
+
+      await refetchPosts();
+    } catch (error) {
+      if (hasErrorField(error)) {
+        setError(error.data.error);
+      } else {
+        setError(error as string);
+      }
+    }
+  };
+
   const handleDelete = async () => {
     try {
       switch (cardFor) {
@@ -109,17 +111,18 @@ const Card = ({
           navigate('/');
           break;
         case 'comment':
-          await deleteComment(id).unwrap();
+          await deleteComment(commentId).unwrap();
           await refetchPosts();
           break;
         default:
-          throw new Error('Неверный аргумент CardFor');
+          throw new Error('Неверный аргумент cardFor');
       }
-    } catch (error) {
-      if (hasErrorField(error)) {
-        setError(error.data.error);
+    } catch (err) {
+      console.log(err);
+      if (hasErrorField(err)) {
+        setError(err.data.error);
       } else {
-        setError(error as string);
+        setError(err as string);
       }
     }
   };

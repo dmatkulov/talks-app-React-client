@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom';
 import { useGetPostByIdQuery } from '@/app/services/postsApi.ts';
 import Card from '@/components/card';
 import GoBack from '@/components/go-back';
+import CreateComment from '@/components/create-comment';
 
 const CurrentPost = () => {
   const params = useParams<{ id: string }>();
@@ -38,6 +39,26 @@ const CurrentPost = () => {
         commentsCount={comments.length}
         likesCount={likes.length}
       />
+      <div className="mt-10">
+        <CreateComment />
+      </div>
+
+      <div className="mt-10">
+        {data.comments
+          ? data.comments.map((comment) => (
+              <Card
+                avatarUrl={comment.user.avatarUrl ?? ''}
+                key={comment.id}
+                name={comment.user.name}
+                authorId={comment.user.id}
+                content={comment.content}
+                cardFor="comment"
+                commentId={comment.id}
+                id={id}
+              />
+            ))
+          : null}
+      </div>
     </>
   );
 };
