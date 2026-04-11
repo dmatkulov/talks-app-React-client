@@ -89,7 +89,7 @@ const Card = ({
         ? await unlikePost(id).unwrap()
         : await likePost({ postId: id }).unwrap();
 
-      await refetchPosts();
+      await triggerGetPostById(id).unwrap();
     } catch (error) {
       if (hasErrorField(error)) {
         setError(error.data.error);

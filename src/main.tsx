@@ -3,7 +3,6 @@ import ReactDOM from 'react-dom/client';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import { HeroUIProvider } from '@heroui/system';
 import { Provider } from 'react-redux';
-
 import { store } from '@/app/store.ts';
 import { ThemeProvider } from '@/components/theme-provider';
 import Auth from '@/pages/auth';
