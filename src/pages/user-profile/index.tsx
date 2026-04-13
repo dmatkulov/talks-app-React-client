@@ -23,6 +23,7 @@ import { CiEdit } from 'react-icons/ci';
 import ProfileInfo from '@/components/profile-info';
 import { formatToClientDate } from '@/utils/format-to-client-date.ts';
 import CountInfo from '@/components/count-info';
+import EditProfile from '@/components/edit-profile';
 
 const UserProfile = () => {
   const { id } = useParams<{ id: string }>();
@@ -62,6 +63,18 @@ const UserProfile = () => {
     }
   };
 
+  const handClose = async () => {
+    try {
+      if (id) {
+        await triggerGetUserByIdQuery(id);
+        await triggerCurrentQuery();
+        onClose();
+      }
+    } catch (e) {
+      console.log(e);
+    }
+  };
+
   return (
     <>
       <GoBack />
@@ -93,27 +106,32 @@ const UserProfile = () => {
                 {data?.isFollowing ? 'Отписаться' : 'Подписаться'}
               </Button>
             ) : (
-              <Button endContent={<CiEdit />} onClick={() => onOpen()}>
+              <Button endContent={<CiEdit />} onPress={() => onOpen()}>
                 Редактировать
               </Button>
             )}
           </div>
         </Card>
-        <Card className="flex flex-col space-y-4 p-5 flex-2">
-          <ProfileInfo title="Почта:" info={data.email} />
-          <ProfileInfo title="Местоположение:" info={data.location} />
-          <ProfileInfo
-            title="Дата рождения:"
-            info={formatToClientDate(data.dateOfBirth)}
-          />
-          <ProfileInfo title="Обо мне:" info={data.bio} />
+        <Card className="flex flex-col space-y-5 p-5 flex-2">
+          <div className="flex flex-col gap-4">
+            <ProfileInfo title="Почта:" info={data.email} />
+            <ProfileInfo title="Местоположение:" info={data.location} />
+            <ProfileInfo
+              title="Дата рождения:"
+              info={formatToClientDate(data.dateOfBirth)}
+            />
+            <ProfileInfo title="Обо мне:" info={data.bio} />
+          </div>
 
-          <div className="flex flex-col gap-2">
+          <hr className="mt-10" />
+
+          <div className="flex flex-row justify-around gap-4 mt-5">
             <CountInfo count={data.followers.length} title="Подписчики" />
             <CountInfo count={data.following.length} title="Подписки" />
           </div>
         </Card>
       </div>
+      <EditProfile isOpen={isOpen} onClose={handClose} user={data} />
     </>
   );
 };

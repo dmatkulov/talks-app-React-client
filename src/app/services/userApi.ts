@@ -33,6 +33,7 @@ export const userApi = api.injectEndpoints({
       query: ({ userData, id }) => ({
         url: `/users/${id}`,
         method: 'PUT',
+        formData: true,
         body: userData,
       }),
     }),
